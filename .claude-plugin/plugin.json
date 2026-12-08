@@ -1,0 +1,10 @@
+{
+  "name": "elip",
+  "version": "1.0.0",
+  "description": "ELIP(Explain Like I'm a Partner). 대화 내용이나 붙여 넣은 자료를 협력사에 보내는 한국어 보고서로 정리하거나 설명합니다.",
+  "author": { "name": "Hoooon22" },
+  "homepage": "https://github.com/Hoooon22/elip",
+  "repository": "https://github.com/Hoooon22/elip",
+  "license": "MIT",
+  "keywords": ["report", "korean", "partner", "eli5"]
+}

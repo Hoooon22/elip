@@ -16,8 +16,10 @@ ELIP(Explain Like I'm a Partner)는 대화 내용이나 붙여 넣은 자료를 
 
 | 파일 | 설명 |
 |------|------|
-| `elip/SKILL.md` | 스킬 본문 |
-| `elip.skill` | 설치용 패키지(`elip/SKILL.md`를 묶은 zip) |
+| `skills/elip/SKILL.md` | 스킬 본문 |
+| `.claude-plugin/plugin.json` | Claude Code 플러그인 정보 |
+| `.claude-plugin/marketplace.json` | 이 저장소를 플러그인 마켓플레이스로 쓰기 위한 목록 |
+| `elip.skill` | Claude 앱 업로드용 패키지(`elip/SKILL.md`를 묶은 zip) |
 
 ## 설치
 
@@ -45,9 +47,38 @@ ELIP(Explain Like I'm a Partner)는 대화 내용이나 붙여 넣은 자료를 
 
 올린 스킬은 내 계정에서만 보입니다. 끄려면 토글을 끄고, 지우려면 토글을 끈 뒤 "..." > Delete를 누릅니다.
 
-### Claude Code
+### Claude Code: 플러그인으로 설치(권장)
 
-`elip` 폴더를 아래 중 한 곳에 복사합니다.
+이 저장소는 플러그인이면서 마켓플레이스입니다. 저장소 주소만 있으면 Claude Code 안에서 바로 설치할 수 있습니다.
+
+```
+/plugin marketplace add Hoooon22/elip
+/plugin install elip@hoooon22
+```
+
+- 첫 줄은 이 저장소를 마켓플레이스 `hoooon22`로 등록합니다. `Hoooon22/elip` 대신 `https://github.com/Hoooon22/elip.git`을 써도 됩니다.
+- 둘째 줄은 그 마켓플레이스에서 플러그인 `elip`을 설치합니다.
+- 설치 후 `/elip:elip`으로 부르거나, "협력사용 보고서로 정리해줘"처럼 요청하면 Claude가 알아서 불러옵니다.
+- 새 버전을 받으려면 `/plugin marketplace update hoooon22`를 실행합니다.
+
+팀 전체가 쓰게 하려면 프로젝트의 `.claude/settings.json`에 아래를 넣습니다. 팀원이 그 프로젝트를 열면 설치를 안내받습니다.
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "hoooon22": {
+      "source": { "source": "github", "repo": "Hoooon22/elip" }
+    }
+  },
+  "enabledPlugins": {
+    "elip@hoooon22": true
+  }
+}
+```
+
+### Claude Code: 스킬 폴더에 직접 복사
+
+플러그인을 쓰지 않을 때는 `skills/elip` 폴더를 아래 중 한 곳에 복사합니다.
 
 | 범위 | 위치 |
 |------|------|
@@ -59,7 +90,7 @@ macOS, Linux:
 ```bash
 git clone https://github.com/Hoooon22/elip.git
 mkdir -p ~/.claude/skills
-cp -r elip/elip ~/.claude/skills/
+cp -r elip/skills/elip ~/.claude/skills/
 ```
 
 Windows PowerShell:
@@ -67,7 +98,7 @@ Windows PowerShell:
 ```powershell
 git clone https://github.com/Hoooon22/elip.git
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
-Copy-Item -Recurse elip\elip "$env:USERPROFILE\.claude\skills\"
+Copy-Item -Recurse elip\skills\elip "$env:USERPROFILE\.claude\skills\"
 ```
 
 다시 시작하지 않아도 지금 세션에 바로 반영됩니다. 확인과 사용은 다음과 같이 합니다.

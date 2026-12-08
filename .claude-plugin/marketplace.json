@@ -1,0 +1,12 @@
+{
+  "name": "hoooon22",
+  "owner": { "name": "Hoooon22" },
+  "plugins": [
+    {
+      "name": "elip",
+      "source": "./",
+      "description": "협력사에 보내는 한국어 보고서를 쓰는 스킬",
+      "version": "1.0.0"
+    }
+  ]
+}
