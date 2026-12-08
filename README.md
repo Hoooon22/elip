@@ -21,8 +21,64 @@ ELIP(Explain Like I'm a Partner)는 대화 내용이나 붙여 넣은 자료를 
 
 ## 설치
 
-- Claude 앱: 설정의 Skills 메뉴에서 `elip.skill`을 올립니다.
-- Claude Code: `elip` 폴더를 `~/.claude/skills/` 아래에 복사합니다.
+사용하는 곳에 따라 방법이 다릅니다. Claude 앱에 올린 스킬과 Claude Code에 넣은 스킬은 따로 관리됩니다.
+
+### Claude 앱(claude.ai)
+
+**준비**
+
+| 요금제 | 필요한 설정 |
+|--------|-------------|
+| Free, Pro, Max | Settings > Capabilities에서 "Code execution and file creation"(새 화면에서는 "Create and edit files")을 켭니다. |
+| Team | 기본으로 켜져 있습니다. 조직 소유자가 사용자 스킬을 막았다면 소유자에게 요청합니다. |
+| Enterprise | 조직 소유자가 Organization settings > Plugins & skills의 Policy 탭에서 "Code execution and file creation"과 "Skills"를 모두 켜야 합니다. |
+
+**올리기**
+
+1. 이 저장소에서 `elip.skill`을 내려받습니다.
+2. 파일 이름을 `elip.zip`으로 바꿉니다. 안내 문서에는 ZIP만 적혀 있어서, `.skill` 그대로 올라가지 않을 때를 대비한 것입니다. 파일 내용은 같습니다.
+3. claude.ai에서 Customize > Skills로 갑니다.
+4. "+" > "+ Create skill" > "Upload a skill"을 누르고 `elip.zip`을 고릅니다.
+5. 목록에 나온 `elip`의 토글이 켜져 있는지 확인합니다.
+
+직접 ZIP을 만들 때는 압축 파일 맨 위에 `elip` 폴더가 있어야 합니다. 즉 `elip/SKILL.md` 구조여야 하고, `SKILL.md`만 바로 압축하면 안 됩니다.
+
+올린 스킬은 내 계정에서만 보입니다. 끄려면 토글을 끄고, 지우려면 토글을 끈 뒤 "..." > Delete를 누릅니다.
+
+### Claude Code
+
+`elip` 폴더를 아래 중 한 곳에 복사합니다.
+
+| 범위 | 위치 |
+|------|------|
+| 내 모든 프로젝트 | `~/.claude/skills/elip/SKILL.md` (Windows: `%USERPROFILE%\.claude\skills\elip\SKILL.md`) |
+| 특정 프로젝트만 | 그 프로젝트의 `.claude/skills/elip/SKILL.md` |
+
+macOS, Linux:
+
+```bash
+git clone https://github.com/Hoooon22/elip.git
+mkdir -p ~/.claude/skills
+cp -r elip/elip ~/.claude/skills/
+```
+
+Windows PowerShell:
+
+```powershell
+git clone https://github.com/Hoooon22/elip.git
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\skills" | Out-Null
+Copy-Item -Recurse elip\elip "$env:USERPROFILE\.claude\skills\"
+```
+
+다시 시작하지 않아도 지금 세션에 바로 반영됩니다. 확인과 사용은 다음과 같이 합니다.
+
+- `/skills`를 입력해 목록에 `elip`이 있는지 봅니다. 보이지 않으면 `/reload-skills`를 실행합니다.
+- `/elip`으로 직접 부르거나, "협력사용 보고서로 정리해줘"처럼 요청하면 Claude가 알아서 불러옵니다.
+
+### 그 밖의 방법
+
+- Claude API에서는 Skills API(`/v1/skills`)로 따로 올려야 합니다. claude.ai에 올린 스킬과 공유되지 않습니다. [Agent Skills 문서](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)를 보십시오.
+- 메뉴 이름은 앱 업데이트에 따라 바뀔 수 있습니다. 화면이 다르면 [스킬 사용 안내](https://support.claude.com/en/articles/12512180-using-skills-in-claude)를 확인하십시오.
 
 ## 사용 예
 
